@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The lint gate could not load its Rector config.** Rector 2.9 removed
+  `SetList::EARLY_RETURN`, so `composer lint` aborted with `Undefined constant` before inspecting a
+  single file and every pull request's `Pint - PHPStan - Rector` check failed. The family tracks no
+  lockfile, so CI resolved the newer Rector while a local `vendor/` still held one that defined the
+  constant: the gate was green locally and red on every pull request. No rules are lost -- upstream
+  moved all early-return rules into `CODE_QUALITY`, which this config already enables.
+- `phpunit.xml` no longer sets an `APP_KEY` literal; nothing read it.
+
 - **Windows CI installs the current PHP patch.** setup-php reused the PHP the Windows image
   ships (8.5.11) after 8.5.12 fixed a security issue, so `roave/security-advisories` refused
   to install and the Windows leg failed on every pull request. The cross-platform job now
