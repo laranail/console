@@ -75,11 +75,23 @@ jobs:
             echo "__CHANGELOG_EOF__"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Create GitHub release
+      # Immutable releases are on for this repository: GitHub accepts no asset once a release is
+      # published. So the release is created as a draft with the SBOM attached, and published in the
+      # next step. Publishing in one go failed laranail/authkit's v0.2.0-rc.1 with "Cannot upload
+      # asset ... to an immutable release", leaving it out without its SBOM.
+      - name: Create GitHub release (draft, with the SBOM)
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
+          draft: true
           prerelease: ${{ contains(github.ref_name, '-') }}
-          make_latest: ${{ !contains(github.ref_name, '-') }}
           generate_release_notes: true
           body: ${{ steps.changelog.outputs.body }}
           files: console.cdx.json
+
+      # `--draft=false` is the flag that publishes; Latest is decided here, after the assets.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          LATEST: ${{ !contains(github.ref_name, '-') }}
+        run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest="$LATEST"

@@ -7,8 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-10
+
 ### Fixed
 
+- **Releases attach their SBOM again.** Immutable releases are on for this repository, and GitHub
+  accepts no asset once a release is published, so publishing with the SBOM in one step would
+  refuse the upload, as it did for `laranail/authkit`'s v0.2.0-rc.1. `release.yml` now creates the
+  release as a draft with `console.cdx.json` attached and publishes it in a second step.
+- **Prompter's `@method` docblocks now match laravel/prompts.** They restated the helpers'
+  signatures by hand, and 17 of 30 had drifted: none listed `transform` or `info`, `number` put
+  `min`/`max`/`step` before `required`, `autocomplete` documented a `scroll` it does not take, and
+  `task`, `notify`, `datatable`, `grid` and `title` named parameters that no longer exist. Static
+  analysis in every consumer trusted them, so a correct call such as
+  `multiselect(..., info: '...')` was reported as an unknown argument. The lines on `Prompter` and
+  `PrompterFacade` are now generated from laravel/prompts 0.3.29, and
+  `PrompterDocblockTest` holds each one to the installed function.
 - **The lint gate could not load its Rector config.** Rector 2.9 removed
   `SetList::EARLY_RETURN`, so `composer lint` aborted with `Undefined constant` before inspecting a
   single file and every pull request's `Pint - PHPStan - Rector` check failed. The family tracks no
@@ -252,7 +266,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Initial public release.
 
-[Unreleased]: https://github.com/laranail/console/compare/v0.1.8...HEAD
+[Unreleased]: https://github.com/laranail/console/compare/v0.1.9...HEAD
+[0.1.9]: https://github.com/laranail/console/compare/v0.1.8...v0.1.9
 [0.1.8]: https://github.com/laranail/console/compare/v0.1.7...v0.1.8
 [0.1.7]: https://github.com/laranail/console/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/laranail/console/compare/v0.1.5...v0.1.6
