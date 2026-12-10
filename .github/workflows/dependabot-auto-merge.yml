@@ -10,7 +10,11 @@ name: Dependabot auto-merge
 #   - branch-protection required checks that actually run (no stale contexts), so
 #     auto-merge can resolve them.
 
-on: pull_request_target
+# `pull_request`, not `pull_request_target`: since 2026-12-02 GitHub blocks pull_request_target in
+# public repositories unless an Actions event policy allows it, so every run of this workflow ended
+# in startup_failure. A run that Dependabot triggers gets the write access the permissions block
+# asks for, so this trigger needs nothing more (GitHub's "Automating Dependabot with GitHub Actions").
+on: pull_request
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -25,8 +29,7 @@ jobs:
     name: Auto-merge patch & minor
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Only Dependabot PRs. This job never checks out PR code, so pull_request_target
-    # is safe here (no untrusted code runs with the write token).
+    # Only Dependabot PRs. The job never checks out the pull request's code.
     if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
 
     steps:
