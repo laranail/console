@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Releases attach their SBOM again.** Immutable releases are on for this repository, and GitHub
+  accepts no asset once a release is published, so publishing with the SBOM in one step would
+  refuse the upload, as it did for `laranail/authkit`'s v0.2.0-rc.1. `release.yml` now creates the
+  release as a draft with `console.cdx.json` attached and publishes it in a second step.
 - **Prompter's `@method` docblocks now match laravel/prompts.** They restated the helpers'
   signatures by hand, and 17 of 30 had drifted: none listed `transform` or `info`, `number` put
   `min`/`max`/`step` before `required`, `autocomplete` documented a `scroll` it does not take, and
