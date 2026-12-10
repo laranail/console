@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Prompter's `@method` docblocks now match laravel/prompts.** They restated the helpers'
+  signatures by hand, and 17 of 30 had drifted: none listed `transform` or `info`, `number` put
+  `min`/`max`/`step` before `required`, `autocomplete` documented a `scroll` it does not take, and
+  `task`, `notify`, `datatable`, `grid` and `title` named parameters that no longer exist. Static
+  analysis in every consumer trusted them, so a correct call such as
+  `multiselect(..., info: '...')` was reported as an unknown argument. The lines on `Prompter` and
+  `PrompterFacade` are now generated from laravel/prompts 0.3.29, and
+  `PrompterDocblockTest` holds each one to the installed function.
 - **The lint gate could not load its Rector config.** Rector 2.9 removed
   `SetList::EARLY_RETURN`, so `composer lint` aborted with `Undefined constant` before inspecting a
   single file and every pull request's `Pint - PHPStan - Rector` check failed. The family tracks no
