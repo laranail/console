@@ -5,7 +5,7 @@ This roadmap is intentionally lightweight and **community-driven**:
 
 - 💡 **Ideas / proposals** → [GitHub Discussions](https://github.com/laranail/console/discussions)
 - 🐞 **Bugs** → [GitHub Issues](https://github.com/laranail/console/issues)
-- 🔒 **Security** → privately per [SECURITY.md](SECURITY.md) (`opensource@simtabi.com`)
+- 🔒 **Security** → privately per [SECURITY.md](SECURITY.md) (`security@simtabi.com`)
 
 Nothing here is a commitment or a date — it's a snapshot of direction. Items move
 between sections as work happens.
