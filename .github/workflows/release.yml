@@ -80,7 +80,7 @@ jobs:
       # next step. Publishing in one go failed laranail/authkit's v0.2.0-rc.1 with "Cannot upload
       # asset ... to an immutable release", leaving it out without its SBOM.
       - name: Create GitHub release (draft, with the SBOM)
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           draft: true
           prerelease: ${{ contains(github.ref_name, '-') }}
